@@ -4,7 +4,7 @@
 
 Llamas bring the colour back into a grey world. For one to eight players, in English and German.
 
-**Version 0.9.0** (build 1011)
+**Version 0.10.0** (build 1012)
 
 | System | Download | Size | Installation |
 | --- | --- | --- | --- |
