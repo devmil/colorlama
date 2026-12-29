@@ -4,7 +4,7 @@
 
 Llamas bring the colour back into a grey world. For one to eight players, in English and German.
 
-**Version 0.7.1** (build 1008)
+**Version 0.8.0** (build 1009)
 
 | System | Download | Size | Installation |
 | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ Llamas bring the colour back into a grey world. For one to eight players, in Eng
 | macOS | [Colorlama-macos.zip](https://github.com/devmil/colorlama/releases/download/v0.7.1-1008/Colorlama-macos.zip) | 66 MB | Unpack. The first start needs *System Settings › Privacy & Security › Open Anyway*. |
 | Android | [Colorlama.apk](https://github.com/devmil/colorlama/releases/download/v0.7.1-1008/Colorlama.apk) | 36 MB | Open on the phone and allow the installation. |
 
-On its first start the app downloads the game: 336 MB on a computer, 111 MB on a phone. Later it
+On its first start the app downloads the game: 368 MB on a computer, 141 MB on a phone. Later it
 fetches only what changed, and only if it carries the signature of the author.
 
 This repository holds the website and finished builds, not the source. All rights reserved.

@@ -2,10 +2,13 @@
 
 Colorlama is made with the Godot Engine, a plugin for matches over the internet and one typeface. The
 engine contains further components, listed with their licences in its
-[copyright file](https://github.com/godotengine/godot/blob/4.8-stable/COPYRIGHT.txt).
+[copyright file](https://github.com/godotengine/godot/blob/4.8-stable/COPYRIGHT.txt). The game shows all of
+this under *Settings › Licences*.
 
 Surfaces of the ground, cloth, wood and metal are made from scans of [Poly Haven](https://polyhaven.com),
 which are in the public domain (CC0). Thank you!
+
+<!-- Written by tools/licences.py -->
 
 ## Godot Engine
 
