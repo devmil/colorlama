@@ -1,0 +1,124 @@
+/* The page begins in the grey world, and gets the colours of the game on the way down. */
+@font-face { font-family: Alegreya; src: url(AlegreyaSans-Medium.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(AlegreyaSans-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root { --felt: #e4e8ea; --ink: #2b2430; --soft: #5b5462; --yellow: #f7b801; --violet: #6a22e0; --side: min(100% - 2.5rem, 74rem); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--felt); }
+body { margin: 0; overflow-x: clip; color: var(--ink); font: 400 1.25rem/1.5 Alegreya, sans-serif; }
+html[lang=en] [lang=de], html[lang=de] [lang=en] { display: none; }
+h1, h2, h3 { font-weight: 700; line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2.3rem, 5.4vw, 3.9rem); letter-spacing: -.012em; margin-bottom: 1.1rem; max-width: 16em; }
+h3 { font-size: 1.7rem; }
+p { margin: 0; text-wrap: pretty; }
+em { font-style: normal; font-weight: 700; }
+a { color: inherit; }
+:focus-visible { outline: 4px solid var(--violet); outline-offset: 4px; border-radius: 6px; }
+
+/* Grey until somebody wipes over it, see page.js. Without a script it simply has its colours. */
+.hero { position: relative; height: clamp(24rem, min(56.25vw, 100svh - 13.5rem), 62rem); }
+.scene { position: absolute; inset: 0; overflow: hidden; touch-action: pan-y; }
+.scene img, .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene img { object-fit: cover; object-position: 50% 45%; }
+.scene.paints img { filter: grayscale(1) contrast(.88) brightness(1.03); }
+.scene.paints { cursor: crosshair; }
+.scene::after { content: ""; position: absolute; inset: auto 0 -1px; height: 5rem; pointer-events: none; background: linear-gradient(to top, var(--felt), transparent); }
+.hero .logo { position: absolute; top: clamp(.8rem, 2vh, 2.4rem); left: 50%; width: clamp(15rem, min(30vw, 58vh), 38rem); height: auto; translate: -50% 0; pointer-events: none; }
+.hint { position: absolute; right: 1.4rem; bottom: 1.2rem; padding: .15rem .8rem .2rem; border-radius: 9px; background: rgb(43 36 48 / .82); color: #fff; font-size: 1.05rem; opacity: 0; transition: opacity .5s; pointer-events: none; }
+.waits .hint { opacity: 1; }
+.languages { position: absolute; z-index: 1; top: 1rem; right: 1.25rem; display: flex; gap: .3rem; }
+.languages button { padding: .35rem .8rem .4rem; border: 0; border-radius: 9px; background: rgb(255 255 255 / .8); color: var(--ink); font: inherit; font-size: 1.05rem; cursor: pointer; }
+.languages [aria-pressed=true] { background: var(--ink); color: #fff; }
+
+section { width: var(--side); margin: 0 auto; padding-top: clamp(4.5rem, 9vw, 7.5rem); }
+.opening { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 4rem; padding-top: 1.2rem; }
+h1 { font-size: clamp(2.2rem, 4.6vw, 3.7rem); letter-spacing: -.012em; }
+.opening p { margin-top: .7rem; max-width: 36em; }
+.main { flex: none; display: inline-block; padding: .7rem 2rem .8rem; border-radius: 14px; background: var(--yellow); color: var(--ink); box-shadow: 0 6px 0 var(--ink);
+  font-size: 1.55rem; font-weight: 700; text-decoration: none; transition: translate .12s, box-shadow .12s; }
+.main:hover { translate: 0 2px; box-shadow: 0 4px 0 var(--ink); }
+.main:active { translate: 0 6px; box-shadow: 0 0 0 var(--ink); }
+
+.film { padding-top: clamp(2.2rem, 5vw, 4rem); }
+video { display: block; width: 100%; height: auto; border-radius: 18px; background: var(--ink); }
+.lead { max-width: 38em; font-size: 1.35rem; }
+.more { margin-top: 2.2rem; max-width: 42em; }
+
+.modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 2.6rem; }
+.modes img, .wakes { border-radius: 16px; }
+.modes img { display: block; width: 100%; height: auto; }
+.modes h3, .places h3 { margin: 1.1rem 0 .3rem; }
+.modes p, .places p, .herd p { color: var(--soft); line-height: 1.4; }
+
+ul, ol { list-style: none; margin: 0; padding: 0; }
+.herd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.4rem 2rem; margin-top: 2.8rem; }
+.herd li { position: relative; }
+/* Each of them stands in a puddle of their own colour. */
+.herd li::before { content: ""; position: absolute; z-index: -1; left: 4%; right: 4%; top: 12.4rem; height: 5.4rem; background: var(--own); border-radius: 47% 53% 44% 56% / 52% 44% 56% 48%; rotate: -2deg; }
+.herd li:nth-child(even)::before { border-radius: 55% 45% 58% 42% / 44% 58% 42% 56%; rotate: 2deg; }
+.herd img { display: block; width: 100%; height: 16.4rem; object-fit: contain; object-position: 50% 100%; transition: translate .25s cubic-bezier(.2, 1.6, .4, 1); }
+.herd li:hover img { translate: 0 -10px; }
+.herd strong { color: var(--shade); }
+.herd h3 { display: inline-block; margin: 2.5rem .7rem .3rem 0; font-size: 2rem; }
+
+
+.places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.6rem 2rem; margin-top: 2.6rem; }
+.wakes { position: relative; overflow: hidden; }
+.wakes img { display: block; width: 100%; height: auto; }
+.wakes img:first-child { filter: grayscale(1) contrast(.85) brightness(1.08); }
+.wakes img + img { position: absolute; inset: 0; }
+/* The colour spreads as soon as the place is seen; page.js waits for that. */
+@property --reach { syntax: "<percentage>"; inherits: false; initial-value: 135%; }
+.wakes img + img { -webkit-mask: radial-gradient(ellipse at 50% 68%, #000 calc(var(--reach) - 5%), transparent var(--reach)); mask: radial-gradient(ellipse at 50% 68%, #000 calc(var(--reach) - 5%), transparent var(--reach)); transition: --reach 1.5s .25s cubic-bezier(.4, 0, .3, 1); }
+.wakes.sleeps img + img { --reach: 0%; }
+
+.together { position: relative; margin-top: clamp(4.5rem, 9vw, 7.5rem); padding: clamp(3rem, 6vw, 5rem) 0; color: var(--ink); }
+.together::before, #download::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: var(--yellow); }
+dl { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(0, 40rem); gap: 1.3rem 2.4rem; margin: 2.2rem 0 0; }
+dt { font-size: 1.5rem; font-weight: 700; line-height: 1.25; }
+dd { margin: 0; }
+
+#download { position: relative; padding: clamp(3rem, 6vw, 5rem) 0; color: #fff; }
+#download::before { background: var(--violet); }
+#download h2 { margin-bottom: .4rem; }
+#download :focus-visible { outline-color: #fff; }
+.version { min-height: 1.6em; }
+.apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; margin-top: 1.4rem; }
+.apps a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .8rem; padding: .9rem 1.2rem 1rem; border-radius: 14px; background: #fff; color: var(--ink); text-decoration: none; }
+.apps strong { font-size: 1.6rem; }
+.apps small { font-size: 1.1rem; }
+.apps a:hover, .apps .own a { background: var(--yellow); }
+.apps p { margin-top: .7rem; font-size: 1.12rem; line-height: 1.38; }
+
+footer { position: relative; display: flex; flex-wrap: wrap; gap: .5rem 2rem; width: var(--side); margin: 0 auto; padding: 1.6rem 0 2.2rem; font-size: 1.1rem; }
+
+@media (max-width: 62rem) {
+  .herd, .places, .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 44rem) {
+  .hero { height: min(62svh, 118vw); }
+  .hero .logo { top: 4.2rem; width: 80vw; }
+  .scene img { object-position: 42% 50%; }
+  .opening { flex-direction: column; align-items: flex-start; }
+  .modes, .places, .apps, dl { grid-template-columns: minmax(0, 1fr); }
+  .herd { grid-template-columns: minmax(0, 1fr); gap: 2.6rem; }
+  dl { gap: .3rem; } dd { margin-bottom: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .herd img, .main, .wakes img + img { transition: none; }
+}
+
+/* Privacy policy and imprint. */
+.legal header { position: relative; width: min(100% - 2.5rem, 46rem); margin: 0 auto; padding-top: 4.5rem; }
+.legal .languages { right: 0; }
+.legal .logo { display: block; width: 16rem; height: auto; margin-bottom: 1.6rem; }
+.legal h1 { font-size: clamp(1.9rem, 6.5vw, 3.2rem); hyphens: manual; }
+.legal section { width: min(100% - 2.5rem, 46rem); padding: 2rem 0 3rem; }
+.legal h2 { font-size: 1.6rem; margin: 2.4rem 0 .6rem; letter-spacing: 0; }
+.legal p + p, .legal ul + p { margin-top: .9rem; }
+.legal ul { margin: .9rem 0; padding-left: 1.3rem; list-style: disc; }
+.legal li + li { margin-top: .6rem; }
+.legal address { font-style: normal; }
+.legal .updated { color: var(--soft); }
+.legal main { overflow-wrap: break-word; }

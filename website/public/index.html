@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colorlama</title>
+<meta name="description" content="Llamas colour a grey world. A game for one to eight players, together or team against team.">
+<meta property="og:title" content="Colorlama">
+<meta property="og:description" content="The world has gone grey. Six llamas have rollers, brushes and balloons.">
+<meta property="og:image" content="https://devmil.de/colorlama/social.jpg">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e4e8ea">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="AlegreyaSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="page.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <div class="scene" id="scene">
+    <img src="title.webp" srcset="title-1000.webp 1000w, title.webp 1920w" sizes="max(100vw, 120vh)" width="1920" height="1080" alt="Six llamas run over grey hills with a roller, brushes, a watering can, bubbles, a slingshot and a balloon launcher, and a wave of colour follows them.">
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <nav class="languages" aria-label="Language / Sprache">
+    <button type="button" data-language="en">English</button>
+    <button type="button" data-language="de">Deutsch</button>
+  </nav>
+  <img class="logo" src="logo.webp" width="1100" height="240" alt="Colorlama">
+  <p class="hint"><span lang="en">Wipe over the picture!</span><span lang="de">Wisch über das Bild!</span></p>
+</header>
+
+<main>
+<section class="opening">
+  <div>
+    <h1><span lang="en">The world has gone grey. Paint it back!</span><span lang="de">Die Welt ist grau geworden. Macht sie wieder bunt!</span></h1>
+    <p><span lang="en">A game with llamas and a great deal of colour, for one to eight players. Alone, on one sofa or far apart.</span><span lang="de">Ein Spiel mit Lamas und sehr viel Farbe, für eine bis acht Personen. Allein, auf einem Sofa oder weit voneinander entfernt.</span></p>
+  </div>
+  <a class="main" id="mine" href="#download"><span lang="en">Download</span><span lang="de">Herunterladen</span></a>
+</section>
+
+<section class="film">
+  <video id="trailer" controls preload="none" poster="poster.webp" width="1280" height="720" src="trailer-en.mp4"></video>
+</section>
+
+<section>
+  <h2><span lang="en">Three minutes to colour everything</span><span lang="de">Drei Minuten, um alles bunt zu machen</span></h2>
+  <p class="lead"><span lang="en">Run, colour the ground, and glide over your own colour: that is fast and fills your bottle again. The more you colour, the sooner your big moment comes.</span><span lang="de">Lauft, färbt den Boden und rutscht über eure eigene Farbe: Das ist schnell und füllt die Flasche wieder auf. Je mehr ihr färbt, desto früher kommt euer großer Moment.</span></p>
+  <div class="modes">
+    <article><img src="together.webp" width="1200" height="675" loading="lazy" alt="">
+      <h3><span lang="en">Together against the grey</span><span lang="de">Zusammen gegen das Grau</span></h3>
+      <p><span lang="en">Lint and mops wipe your colour away again, and in the end comes the Great Wash. Win up to three stars in every place.</span><span lang="de">Flusen und Mopps wischen eure Farbe wieder weg, und am Ende kommt die Große Wäsche. Holt an jedem Ort bis zu drei Sterne.</span></p></article>
+    <article><img src="teams.webp" width="1200" height="675" loading="lazy" alt="">
+      <h3><span lang="en">Team against team</span><span lang="de">Team gegen Team</span></h3>
+      <p><span lang="en">Yellow against violet. Whoever has more of the ground at the end wins. Nobody gets hurt, only very wet.</span><span lang="de">Gelb gegen Violett. Wem am Ende mehr vom Boden gehört, der gewinnt. Niemand tut sich weh, alle werden nur sehr nass.</span></p></article>
+  </div>
+  <p class="more"><span lang="en">Not enough people? Other llamas join in by themselves.</span><span lang="de">Zu wenige Leute? Dann spielen andere Lamas von selbst mit.</span></p>
+</section>
+
+<section id="llamas">
+  <h2><span lang="en">Six llamas, six tools</span><span lang="de">Sechs Lamas, sechs Werkzeuge</span></h2>
+  <p class="lead"><span lang="en">Everybody has a favourite, but every llama can use every tool.</span><span lang="de">Alle haben ihr Lieblingswerkzeug, aber jedes Lama kann mit jedem umgehen.</span></p>
+  <ul class="herd">
+    <li style="--own:#f7b801;--shade:#b98200"><img src="bramble.webp" loading="lazy" alt=""><h3>Bramble</h3><strong><span lang="en">Giant roller</span><span lang="de">Riesenrolle</span></strong>
+      <p><span lang="en">Wide, close and unstoppable. Its big moment makes the roller seven metres wide.</span><span lang="de">Breit, nah und nicht aufzuhalten. Im großen Moment wird die Rolle sieben Meter breit.</span></p></li>
+    <li style="--own:#35d0d6;--shade:#077f86"><img src="pip.webp" loading="lazy" alt=""><h3>Pip</h3><strong><span lang="en">Two brushes</span><span lang="de">Zwei Pinsel</span></strong>
+      <p><span lang="en">Quick strokes for the fastest feet. When the star is full, it whirls through the crowd.</span><span lang="de">Schnelle Striche für die flinksten Füße. Ist der Stern voll, wirbelt Pip durch die Menge.</span></p></li>
+    <li style="--own:#f0484e;--shade:#c42731"><img src="saffron.webp" loading="lazy" alt=""><h3>Saffron</h3><strong><span lang="en">Watering can</span><span lang="de">Gießkanne</span></strong>
+      <p><span lang="en">A steady stream, and a sprinkler that keeps on working alone.</span><span lang="de">Ein steter Strahl und ein Rasensprenger, der allein weitermacht.</span></p></li>
+    <li style="--own:#7b2ff7;--shade:#6a22e0"><img src="juno.webp" loading="lazy" alt=""><h3>Juno</h3><strong><span lang="en">Bubble wand</span><span lang="de">Seifenblasen</span></strong>
+      <p><span lang="en">Bubbles that colour the ground and dry wet friends.</span><span lang="de">Blasen, die den Boden färben und nasse Freunde trocknen.</span></p></li>
+    <li style="--own:#ff7f2a;--shade:#b84e08"><img src="tumble.webp" loading="lazy" alt=""><h3>Tumble</h3><strong><span lang="en">Balloon launcher</span><span lang="de">Ballonwerfer</span></strong>
+      <p><span lang="en">Balloons in a high arc. They come down as very large splashes.</span><span lang="de">Ballons in hohem Bogen. Unten werden daraus sehr große Kleckse.</span></p></li>
+    <li style="--own:#2f7de1;--shade:#1f62bd"><img src="indigo.webp" loading="lazy" alt=""><h3>Indigo</h3><strong><span lang="en">Slingshot</span><span lang="de">Steinschleuder</span></strong>
+      <p><span lang="en">Hold, aim, let go. Nobody hits from further away.</span><span lang="de">Halten, zielen, loslassen. Niemand trifft von weiter weg.</span></p></li>
+  </ul>
+</section>
+
+<section>
+  <h2><span lang="en">Six places without colour</span><span lang="de">Sechs Orte ohne Farbe</span></h2>
+  <p class="lead"><span lang="en">For two of you or for eight: every place comes in a small and a large size.</span><span lang="de">Für zwei oder für acht: Jeden Ort gibt es in Klein und in Groß.</span></p>
+  <ol class="places">
+    <li><div class="wakes"><img src="meadow.webp" width="960" height="540" loading="lazy" alt=""><img src="meadow.webp" width="960" height="540" loading="lazy" alt=""></div>
+      <h3><span lang="en">Pin Meadow</span><span lang="de">Nadelwiese</span></h3><p><span lang="en">Pincushion hills, berries, and thimbles as houses.</span><span lang="de">Hügel aus Nadelkissen, Beeren und Fingerhüte als Häuser.</span></p></li>
+    <li><div class="wakes"><img src="market.webp" width="960" height="540" loading="lazy" alt=""><img src="market.webp" width="960" height="540" loading="lazy" alt=""></div>
+      <h3><span lang="en">Button Market</span><span lang="de">Knopfmarkt</span></h3><p><span lang="en">Stalls with springy roofs between towers of buttons.</span><span lang="de">Buden mit federnden Dächern zwischen Türmen aus Knöpfen.</span></p></li>
+    <li><div class="wakes"><img src="dyeworks.webp" width="960" height="540" loading="lazy" alt=""><img src="dyeworks.webp" width="960" height="540" loading="lazy" alt=""></div>
+      <h3><span lang="en">Dyeworks</span><span lang="de">Färberei</span></h3><p><span lang="en">Vats to wade through and washing on the line.</span><span lang="de">Bottiche zum Durchwaten und Wäsche auf der Leine.</span></p></li>
+    <li><div class="wakes"><img src="attic.webp" width="960" height="540" loading="lazy" alt=""><img src="attic.webp" width="960" height="540" loading="lazy" alt=""></div>
+      <h3><span lang="en">Moonlit Attic</span><span lang="de">Mondscheindachboden</span></h3><p><span lang="en">Old chests, tall candles and a mattress to bounce on.</span><span lang="de">Alte Truhen, hohe Kerzen und eine Matratze zum Hüpfen.</span></p></li>
+    <li><div class="wakes"><img src="loom.webp" width="960" height="540" loading="lazy" alt=""><img src="loom.webp" width="960" height="540" loading="lazy" alt=""></div>
+      <h3><span lang="en">Weaving Mill</span><span lang="de">Weberei</span></h3><p><span lang="en">The cloth is still moving, and it takes you along.</span><span lang="de">Der Stoff läuft noch, und er nimmt euch mit.</span></p></li>
+    <li><div class="wakes"><img src="vanity.webp" width="960" height="540" loading="lazy" alt=""><img src="vanity.webp" width="960" height="540" loading="lazy" alt=""></div>
+      <h3><span lang="en">Dressing Table</span><span lang="de">Schminktisch</span></h3><p><span lang="en">Polished mirrors, where everybody slips a little.</span><span lang="de">Blanke Spiegel, auf denen alle ein wenig rutschen.</span></p></li>
+  </ol>
+</section>
+
+<section class="together">
+  <h2><span lang="en">Play together</span><span lang="de">Zusammen spielen</span></h2>
+  <dl>
+    <dt><span lang="en">On one screen</span><span lang="de">An einem Bildschirm</span></dt>
+    <dd><span lang="en">Connect a controller and press X. The picture splits, and the second llama is there.</span><span lang="de">Schließt einen Controller an und drückt X. Das Bild teilt sich, und das zweite Lama ist da.</span></dd>
+    <dt><span lang="en">Each on their own device</span><span lang="de">Jeder am eigenen Gerät</span></dt>
+    <dd><span lang="en">One of you chooses <em>Invite friends</em> and gets a code of six characters. The others type it in, at home or far away, on a phone or a computer. There are no accounts.</span><span lang="de">Jemand wählt <em>Freunde einladen</em> und bekommt einen Code aus sechs Zeichen. Die anderen tippen ihn ein, zu Hause oder in der Ferne, am Handy oder am Computer. Konten gibt es nicht.</span></dd>
+    <dt><span lang="en">With what you have</span><span lang="de">Mit dem, was da ist</span></dt>
+    <dd><span lang="en">Touch, controller, or keyboard and mouse. A short practice shows newcomers everything.</span><span lang="de">Touch, Controller oder Tastatur und Maus. Eine kurze Übung zeigt Neulingen alles.</span></dd>
+  </dl>
+</section>
+
+<section id="download">
+  <h2><span lang="en">Download</span><span lang="de">Herunterladen</span></h2>
+  <p class="version" id="version"></p>
+  <ul class="apps">
+    <li data-app="windows"><a href="https://github.com/devmil/colorlama/releases"><strong>Windows</strong><small></small></a>
+      <p><span lang="en">Unpack and start. If Windows warns you, choose <em>More info</em>, then <em>Run anyway</em>.</span><span lang="de">Entpacken und starten. Wenn Windows warnt: <em>Weitere Informationen</em>, dann <em>Trotzdem ausführen</em>.</span></p></li>
+    <li data-app="android"><a href="https://github.com/devmil/colorlama/releases"><strong>Android</strong><small></small></a>
+      <p><span lang="en">Open the file on your phone and allow the installation.</span><span lang="de">Die Datei auf dem Handy öffnen und die Installation erlauben.</span></p></li>
+    <li data-app="macos"><a href="https://github.com/devmil/colorlama/releases"><strong>macOS</strong><small></small></a>
+      <p><span lang="en">Unpack. The first time, allow it under <em>System Settings › Privacy &amp; Security</em>.</span><span lang="de">Entpacken. Beim ersten Mal unter <em>Systemeinstellungen › Datenschutz &amp; Sicherheit</em> erlauben.</span></p></li>
+    <li data-app="linux"><a href="https://github.com/devmil/colorlama/releases"><strong>Linux</strong><small></small></a>
+      <p><span lang="en">Unpack and start.</span><span lang="de">Entpacken und starten.</span></p></li>
+  </ul>
+  <p class="more"><span lang="en">The first start fetches the rest of the game<span class="rest"></span>. After that it keeps itself up to date. There is no version for iPhone and iPad yet.</span><span lang="de">Beim ersten Start lädt es den Rest des Spiels<span class="rest"></span>. Danach hält es sich selbst aktuell. Für iPhone und iPad gibt es noch keine Version.</span></p>
+</section>
+</main>
+
+<footer>
+  <a href="https://github.com/devmil/colorlama/releases"><span lang="en">All releases and licences</span><span lang="de">Alle Versionen und Lizenzen</span></a>
+  <a href="privacy.html"><span lang="en">Privacy policy</span><span lang="de">Datenschutz</span></a>
+  <a href="imprint.html"><span lang="en">Imprint</span><span lang="de">Impressum</span></a>
+  <span lang="en">No cookies, no tracking.</span><span lang="de">Keine Cookies, kein Tracking.</span>
+</footer>
+</body>
+</html>
