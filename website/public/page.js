@@ -3,7 +3,7 @@
 const root = document.documentElement;
 let release = null;
 // tools/release.py puts a mark of the films here, so that no browser shows an old one it has kept.
-const films = "?8baaa146";
+const films = "?b8dec1f1";
 
 function speak(language) {
   root.lang = language;
@@ -29,7 +29,7 @@ for (const button of document.querySelectorAll("[data-language]"))
 function ownSystem() {
   const agent = navigator.userAgent;
   if (/Android/.test(agent)) return "android";
-  if (/iPhone|iPad/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)) return "";
+  if (/iPhone|iPad/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)) return "ios";
   if (/Windows/.test(agent)) return "windows";
   if (/Macintosh/.test(agent)) return "macos";
   return /Linux/.test(agent) ? "linux" : "";
@@ -54,6 +54,9 @@ function show() {
   const rest = release.packs[ownSystem() === "android" ? "mobile" : "pc"].reduce((sum, pack) => sum + pack.bytes, 0);
   for (const place of document.querySelectorAll(".rest"))
     place.textContent = ` (${size(rest)})`;
+  // Apple hands out this one, so it is not in the list. The button leads to the explanation.
+  if (button && ownSystem() === "ios")
+    button.textContent = german ? "Für iPhone und iPad" : "For iPhone and iPad";
   const own = release.apps[ownSystem()];
   if (button && own && own.url.startsWith("https://")) {
     const names = { windows: "Windows", android: "Android", macos: "macOS", linux: "Linux" };
