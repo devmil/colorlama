@@ -3,7 +3,7 @@
 const root = document.documentElement;
 let release = null;
 // tools/release.py puts a mark of the films here, so that no browser shows an old one it has kept.
-const films = "?b8dec1f1";
+const films = "?fcc6abf2";
 
 function speak(language) {
   root.lang = language;
